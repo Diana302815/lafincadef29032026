@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finca Los Cerezos · Retiros y Eventos</title>
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #FDF8F2;
+            color: #2E3B2E;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 300;
+            color: #2E3B2E;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== TÍTULO CENTRADO CON LÍNEA ===== */
+        .titulo-centrado {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: block;
+            width: 100%;
+        }
+
+        .titulo-centrado:after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 3px;
+            background: #2905aabe;
+            margin: 1rem auto 0;
+        }
+
+        .subtitulo-centrado {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #5a6e5a;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .logo {
+            width: 150px;
+        }
+
+        .logo img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 0 8px rgba(255, 254, 254, 0.822));
+            transition: filter 0.2s;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #2905aabe;
+        }
+
+        .btn-reserva-header {
+            background: #2905aabe;
+            color: white;
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-reserva-header:hover {
+            background: #1f0480;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.5);
+        }
+
+        .btn-hero {
+            display: inline-block;
+            background: #2905aabe;
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-hero:hover {
+            background: #1f0480;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        /* ===== SECCIONES ===== */
+        .seccion {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .seccion-clara {
+            background-color: #FDF8F2;
+        }
+
+        .seccion-oscura {
+            background-color: #F0E9E0;
+        }
+
+        /* ===== EL ESPACIO ===== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .imagen-redonda {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+
+        .imagen-redonda img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .iconos-espacio {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .icono-item {
+            text-align: center;
+        }
+
+        .icono-item i {
+            font-size: 2.5rem;
+            color: #2905aabe;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== GALERÍA ===== */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .galeria-item {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ===== TARJETAS DE SERVICIOS ===== */
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .servicio-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .servicio-icono {
+            background: #2905aabe;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .servicio-icono i {
+            font-size: 2.2rem;
+            color: white;
+        }
+
+        .servicio-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2E3B2E;
+        }
+
+        .servicio-card p {
+            color: #5a6e5a;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== MODALES DE SERVICIOS ===== */
+        .modal-servicio {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-servicio-contenido {
+            background: white;
+            width: 90%;
+            max-width: 1000px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-servicio-cerrar {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #2905aabe;
+            z-index: 10;
+            background: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .modal-servicio-layout {
+            display: flex;
+            flex-direction: row;
+            height: 100%;
+        }
+
+        .modal-servicio-slider {
+            flex: 1;
+            background: #f0f0f0;
+            position: relative;
+            min-height: 400px;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .slider-imagenes {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .slider-imagenes img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .slider-prev, .slider-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 5;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-prev { left: 10px; }
+        .slider-next { right: 10px; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            z-index: 5;
+        }
+
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .slider-dot.active {
+            background: #2905aabe;
+        }
+
+        .modal-servicio-info {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .modal-servicio-info h3 {
+            font-size: 2rem;
+            color: #2905aabe;
+            margin-bottom: 1rem;
+        }
+
+        .modal-servicio-info p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            color: #2E3B2E;
+        }
+
+        .modal-botones {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-reservar-modal {
+            background: #2905aabe;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-reservar-modal:hover {
+            background: #1f0480;
+        }
+
+        .btn-whatsapp-modal {
+            background: #25D366;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        .btn-whatsapp-modal:hover {
+            background: #128C7E;
+        }
+
+        /* ===== TESTIMONIOS ===== */
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonio-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .testimonio-card i {
+            font-size: 2rem;
+            color: #2905aabe;
+            opacity: 0.2;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+        }
+
+        .testimonio-texto {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonio-autor {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonio-autor img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* ===== CONTACTO / MAPA ===== */
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .mapa {
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .mapa iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border: 0;
+        }
+
+        .contacto-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contacto-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .contacto-item i {
+            font-size: 2rem;
+            color: #2905aabe;
+            width: 40px;
+        }
+
+        .contacto-item a {
+            color: #2E3B2E;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        .contacto-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== MODAL DE RESERVA ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-contenido {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 30px;
+            padding: 2.5rem;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-cerrar {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #2905aabe;
+        }
+
+        .modal-contenido h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #2905aabe;
+            border-radius: 10px;
+            font-family: inherit;
+        }
+
+        .fechas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn-reservar {
+            background: #2905aabe;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-reservar:hover {
+            background: #1f0480;
+        }
+
+        /* ===== BOTONES FLOTANTES ===== */
+        .btn-flotante {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            color: white;
+            animation: subtleGlow 2s infinite ease-in-out;
+        }
+
+        @keyframes subtleGlow {
+            0% { box-shadow: 0 0 5px rgba(41,5,170,0.3); }
+            50% { box-shadow: 0 0 15px rgba(41,5,170,0.8); }
+            100% { box-shadow: 0 0 5px rgba(41,5,170,0.3); }
+        }
+
+        .btn-reserva-flotante {
+            bottom: 175px;
+            right: 25px;
+            background: #2905aabe;
+        }
+
+        .btn-whatsapp {
+            bottom: 100px;
+            right: 25px;
+            background: #25D366;
+            animation-delay: 0.2s;
+        }
+
+        .btn-sonido {
+            bottom: 25px;
+            right: 25px;
+            background: #2E3B2E;
+            animation-delay: 0.4s;
+        }
+
+        .btn-flotante:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #2E3B2E;
+            color: #F0E9E0;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-contenido {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #F0E9E0;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-redes {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-redes a {
+            color: #F0E9E0;
+            transition: color 0.3s;
+        }
+
+        .footer-redes a:hover {
+            color: #2905aabe;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .contacto-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .servicios-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .titulo-centrado {
+                font-size: 2rem;
+            }
+
+            .titulo-centrado:after {
+                width: 80px;
+            }
+
+            .modal-servicio-layout {
+                flex-direction: column;
+            }
+
+            .modal-servicio-slider {
+                min-height: 300px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h2 {
+                font-size: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .btn-flotante {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .btn-reserva-flotante {
+                bottom: 150px;
+                right: 20px;
+            }
+
+            .btn-whatsapp {
+                bottom: 85px;
+                right: 20px;
+            }
+
+            .btn-sonido {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <img src="assets/logo.png" alt="Finca Los Cerezos" onerror="this.style.display='none'; this.parentElement.innerHTML='Finca Los Cerezos';">
+        </div>
+        <nav class="nav-menu">
+            <a href="#espacio">La finca</a>
+            <a href="#galeria">Galería</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+        <button class="btn-reserva-header" id="abrir-modal-reserva">Reservar</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="assets/hero-video.mp4" type="video/mp4">
+            <img src="https://images.unsplash.com/photo-1508873696983-2dfd5898f08b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Finca paisaje">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Un refugio de tradición y naturaleza</h1>
+            <p>Disfruta de la magia del Valle del Cauca en una finca diseñada para el descanso familiar y eventos inolvidables, a solo pasos del patrimonio histórico de "La María".</p>
+            <button class="btn-hero" id="hero-reserva-btn">Reserva tu retiro</button>
+        </div>
+    </section>
+
+    <!-- SECCIÓN EL ESPACIO -->
+    <section class="seccion seccion-clara" id="espacio">
+        <div class="grid-2">
+            <div class="imagen-redonda">
+                <img src="assets/parking.jpeg" alt="Vista de la finca">
+            </div>
+            <div>
+                <h2>La finca</h2>
+                <p class="texto-destacado">Una finca diseñada para el encuentro y la tranquilidad.</p>
+                <p>Rodeada de montañas y naturaleza, nuestra finca ofrece amplios espacios interiores y exteriores ideales para grupos, retiros y celebraciones. Capacidad para hasta 30 personas en modalidad de hospedaje y 120 en eventos.</p>
+                <div class="iconos-espacio">
+                    <div class="icono-item">
+                        <i class="fas fa-users"></i>
+                        <p>Hasta 30 personas</p>
+                    </div>
+                    <div class="icono-item">
+                        <i class="fas fa-tree"></i>
+                        <p>100% naturaleza</p>
+                    </div>
+                    <div class="icono-item">
+                        <i class="fas fa-wifi"></i>
+                        <p>Wifi en zonas comunes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="seccion seccion-oscura" id="galeria">
+        <h2 class="titulo-centrado">Galería</h2>
+        <p class="subtitulo-centrado">Cada rincón cuenta una historia. Explora nuestras instalaciones.</p>
+        <div class="galeria-grid">
+            <div class="galeria-item"><img src="assets/piscina.png" alt="Vista"></div>
+            <div class="galeria-item"><img src="assets/start-billar.png" alt="Habitación"></div>
+            <div class="galeria-item"><img src="assets/star.png" alt="Zona común"></div>
+            <div class="galeria-item"><img src="assets/cocina.png" alt="Exterior"></div>
+            <div class="galeria-item"><img src="assets/start2.jpeg" alt="Fogata"></div>
+            <div class="galeria-item"><img src="assets/parking.jpeg" alt="Comedor"></div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="seccion seccion-clara" id="servicios">
+        <h2 class="titulo-centrado">Todo lo que necesitas para una experiencia completa</h2>
+        <p class="subtitulo-centrado">Espacios, actividades y confort diseñados para ti</p>
+
+        <div class="servicios-grid">
+            <!-- Tarjeta 1: Celebraciones con Propósito -->
+            <div class="servicio-card">
+                <div class="servicio-icono">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3>Celebraciones con Propósito</h3>
+                <p>Espacios versátiles con capacidad para <strong>120 personas</strong>, equipados con tecnología (TV 75") y el entorno perfecto para bodas, retiros o reuniones corporativas.</p>
+            </div>
+
+            <!-- Tarjeta 2: Aventura y Relax -->
+            <div class="servicio-card">
+                <div class="servicio-icono">
+                    <i class="fas fa-hiking"></i>
+                </div>
+                <h3>Aventura y Relax: Naturaleza en Movimiento</h3>
+                <p>Conecta con el entorno a través de nuestras rutas de senderismo, relájate en la zona húmeda con piscina o disfruta de una tarde de billar.</p>
+            </div>
+
+            <!-- Tarjeta 3: Noches de Finca -->
+            <div class="servicio-card">
+                <div class="servicio-icono">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <h3>Noches de Finca: Calidez y Tradición</h3>
+                <p>Cierra el día bajo las estrellas en nuestra zona de fogata, compartiendo historias que perduran.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODALES DE SERVICIOS -->
+    <div id="modal-celebraciones" class="modal-servicio">
+        <div class="modal-servicio-contenido">
+            <span class="modal-servicio-cerrar">&times;</span>
+            <div class="modal-servicio-layout">
+                <div class="modal-servicio-slider">
+                    <div class="slider-container">
+                        <div class="slider-imagenes">
+                            <img src="assets/boda2.png" alt="Evento corporativo">
+                            <img src="assets/boda1.png" alt="Boda">
+                            <img src="assets/boda3.png" alt="Reunión">
+                            <img src="assets/boda4.png" alt="Evento2">
+                            <img src="assets/boda5.png" alt="Boda1">
+                            <img src="assets/boda6.jpeg" alt="Reunión2">
+                        </div>
+                        <button class="slider-prev">&#10094;</button>
+                        <button class="slider-next">&#10095;</button>
+                    </div>
+                    <div class="slider-dots"></div>
+                </div>
+                <div class="modal-servicio-info">
+                    <h3>Celebraciones con Propósito</h3>
+                    <p><strong>Capacidad:</strong> Hasta 120 personas.</p>
+                    <p><strong>Espacios:</strong> Salón principal equipado con pantalla de 75", sistema de sonido, iluminación regulable y áreas al aire libre para cócteles y fotografías.</p>
+                    <p><strong>Ideal para:</strong> Bodas, matrimonios, retiros empresariales, conferencias, celebraciones familiares y eventos corporativos de alto impacto.</p>
+                    <p>Ofrecemos servicios de catering personalizado, decoración a medida y asesoría en logística para que tu evento sea inolvidable.</p>
+                    <div class="modal-botones">
+                        <button class="btn-reservar-modal" data-tipo="celebraciones">Reservar ahora</button>
+                        <a href="https://wa.me/573336412480?text=Hola%2C%20quiero%20información%20sobre%20celebraciones" target="_blank" class="btn-whatsapp-modal">Consultar por WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-aventura" class="modal-servicio">
+        <div class="modal-servicio-contenido">
+            <span class="modal-servicio-cerrar">&times;</span>
+            <div class="modal-servicio-layout">
+                <div class="modal-servicio-slider">
+                    <div class="slider-container">
+                        <div class="slider-imagenes">
+                            <img src="assets/piscina.png" alt="Senderismo3">
+                            <img src="assets/haciendaelparaiso1.jpeg" alt="Piscina3">
+                            <img src="assets/haciendaelparaiso2.jpeg" alt="Piscina3">
+                            <img src="assets/tour-en-cuatrimotos2.png" alt="Billar1">
+                            <img src="assets/tour-en-cuatrimotos.png" alt="Piscina">
+                            <img src="assets/parapentismo.jpeg" alt="Billar">
+                            <img src="assets/parapente.webp" alt="Senderismo1">
+                            <img src="assets/tierra paraiso vino.jpg" alt="Piscina1">
+                        </div>
+                        <button class="slider-prev">&#10094;</button>
+                        <button class="slider-next">&#10095;</button>
+                    </div>
+                    <div class="slider-dots"></div>
+                </div>
+                <div class="modal-servicio-info">
+                    <h3>Aventura y Relax: Naturaleza en Movimiento</h3>
+                    <p><strong>Senderismo:</strong> Recorre senderos interpretativos con guías locales, ideales para conectar con la flora y fauna del valle.</p>
+                    <p><strong>Zona húmeda:</strong> Piscina y zona humeda, perfecto para refrescarte después de la caminata.</p>
+                    <p><strong>Entretenimiento:</strong> Mesa de billar y juegos de mesa en la zona de descanso.</p>
+                    <p>Actividades disponibles todo el año, con horarios flexibles según tu agenda, agenda tus aventuras con nosotros, pregunta por nuestros paquetes "aventuralavid".</p>
+                    <div class="modal-botones">
+                        <button class="btn-reservar-modal" data-tipo="aventura">Reservar ahora</button>
+                        <a href="https://wa.me/573336412480?text=Hola%2C%20quiero%20información%20sobre%20aventura%20y%20relax" target="_blank" class="btn-whatsapp-modal">Consultar por WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-noches" class="modal-servicio">
+        <div class="modal-servicio-contenido">
+            <span class="modal-servicio-cerrar">&times;</span>
+            <div class="modal-servicio-layout">
+                <div class="modal-servicio-slider">
+                    <div class="slider-container">
+                        <div class="slider-imagenes">
+                            <img src="assets/habcamadoble.jpg" alt="Fogata">
+                            <img src="assets/habvariascamas.jpg" alt="Cocina tradicional">
+                            <img src="assets/cocina.png" alt="Habitación">
+                            <img src="assets/start-billar.png" alt="Fogata">
+                            <img src="assets/parking.jpeg" alt="Cocina tradicional">
+                            <img src="assets/piscina.png" alt="Habitación">
+                        </div>
+                        <button class="slider-prev">&#10094;</button>
+                        <button class="slider-next">&#10095;</button>
+                    </div>
+                    <div class="slider-dots"></div>
+                </div>
+                <div class="modal-servicio-info">
+                    <h3>Noches de Finca: Calidez y Tradición</h3>
+                    <p><strong>Hospedaje:</strong> 4 habitaciones privadas, cada una con baño independiente y TV, mas 1 cabaña privada con 2 habitaciones baño y TV garantizando el confort que tu familia merece.</p>
+                    <p><strong>Cocina tradicional:</strong> Totalmente equipada con estufa eléctrica y fogón de leña, ideal para preparar esos sabores auténticos del campo.</p>
+                    <p><strong>Espacios comunes:</strong> Disfruta de la piscina, fogata, mesa de billar y todas las áreas aprovechables de la finca.</p>
+                    <p>Vive la experiencia de una estancia completa: amanecer con el canto de las aves, compartir alrededor del fuego y crear recuerdos que perduran.</p>
+                    <div class="modal-botones">
+                        <button class="btn-reservar-modal" data-tipo="noches">Reservar ahora</button>
+                        <a href="https://wa.me/573336412480?text=Hola%2C%20quiero%20información%20sobre%20noches%20de%20finca" target="_blank" class="btn-whatsapp-modal">Consultar por WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TESTIMONIOS -->
+    <section class="seccion seccion-oscura">
+        <h2 class="titulo-centrado">Lo que dicen nuestros huéspedes</h2>
+        <p class="subtitulo-centrado">Experiencias que nos llenan de orgullo</p>
+        <div class="testimonios-grid">
+            <div class="testimonio-card">
+                <i class="fas fa-quote-right"></i>
+                <p class="testimonio-texto">"El lugar perfecto para desconectar con el equipo. La naturaleza y la comodidad se combinan a la perfección."</p>
+                <div class="testimonio-autor">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Cliente">
+                    <div>
+                        <strong>Carolina Pérez</strong>
+                        <p>Directora de RH</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonio-card">
+                <i class="fas fa-quote-right"></i>
+                <p class="testimonio-texto">"Volvemos cada año. La atención, la comida y el entorno son insuperables."</p>
+                <div class="testimonio-autor">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente">
+                    <div>
+                        <strong>Andrés Gómez</strong>
+                        <p>Empresario</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonio-card">
+                <i class="fas fa-quote-right"></i>
+                <p class="testimonio-texto">"Nuestro retiro de fin de año fue mágico. Las instalaciones son amplias y muy acogedoras."</p>
+                <div class="testimonio-autor">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Cliente">
+                    <div>
+                        <strong>Marcela Ríos</strong>
+                        <p>Organizadora de eventos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO / MAPA -->
+    <section class="seccion seccion-clara" id="contacto">
+        <h2 class="titulo-centrado">¿Cómo llegar?</h2>
+        <p class="subtitulo-centrado">Estamos ubicados en el corazón del Valle del Cauca, a solo 45 minutos de Cali.</p>
+        <div class="contacto-grid">
+            <div class="mapa">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d3323.3178125691634!2d-76.2528611!3d3.6421667!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e1!3m2!1ses!2sco!4v1774315855002!5m2!1ses!2sco" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="contacto-info">
+                <div class="contacto-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <a href="tel:+573336412480">+57 333 641 2480</a>
+                </div>
+                <div class="contacto-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mercadeo@lavidhotel.com">reservas@fincaloscerezos.com</a>
+                </div>
+                <div class="contacto-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Vereda El Edén, Cerrito, Valle del Cauca</span>
+                </div>
+                <div class="contacto-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/573336412480">Escríbenos por WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-contenido">
+            <div class="footer-links">
+                <a href="#espacio">El espacio</a>
+                <a href="#galeria">Galería</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#contacto">Contacto</a>
+                <a href="#" id="terminos-link">Términos y condiciones</a>
+            </div>
+            <div class="footer-redes">
+                <a href="https://www.facebook.com/profile.php?id=61578652152696"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>© 2026 Finca Los Cerezos. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL DE RESERVA -->
+    <div class="modal-overlay" id="modal-reserva">
+        <div class="modal-contenido">
+            <span class="modal-cerrar" id="cerrar-modal">&times;</span>
+            <h3>Reserva tu retiro</h3>
+            <p>Completa los datos y te contactaremos para confirmar disponibilidad</p>
+            <form id="form-reserva">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" placeholder="ejemplo@correo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" placeholder="3001234567" required>
+                </div>
+                <div class="fechas-grid">
+                    <div class="form-group">
+                        <label for="entrada">Fecha de entrada</label>
+                        <input type="date" id="entrada" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="salida">Fecha de salida</label>
+                        <input type="date" id="salida" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="personas">Número de personas</label>
+                    <input type="number" id="personas" min="1" max="50" value="10" required>
+                </div>
+                <div class="form-group">
+                    <label for="comentarios">Comentarios adicionales</label>
+                    <textarea id="comentarios" rows="3" placeholder="¿Algo que debamos saber?"></textarea>
+                </div>
+                <button type="submit" class="btn-reservar">Solicitar reserva</button>
+            </form>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">* Este es un demo visual. Te contactaremos a la brevedad.</p>
+        </div>
+    </div>
+
+    <!-- BOTONES FLOTANTES -->
+    <button class="btn-flotante btn-reserva-flotante" id="btn-reserva-rapida" title="Reserva rápida">
+        <i class="fas fa-calendar-check"></i>
+    </button>
+    <a href="https://wa.me/573336412480?text=Hola%2C%20quiero%20información%20sobre%20la%20finca" target="_blank" class="btn-flotante btn-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <button class="btn-flotante btn-sonido" id="btn-sonido" title="Sonido ambiente">
+        <i class="fas fa-volume-up"></i>
+    </button>
+
+    <!-- AUDIO OCULTO -->
+    <audio id="audio-ambiente" loop>
+        <source src="assets/pajaritos.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ===== MODAL DE RESERVA PRINCIPAL =====
+        const modal = document.getElementById('modal-reserva');
+        const abrirBtns = document.querySelectorAll('#abrir-modal-reserva, #hero-reserva-btn, #btn-reserva-rapida');
+        const cerrarBtn = document.getElementById('cerrar-modal');
+
+        abrirBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modal.style.display = 'flex';
+            });
+        });
+
+        cerrarBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        document.getElementById('form-reserva').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('¡Gracias por tu interés! En breve te contactaremos para confirmar disponibilidad.');
+            modal.style.display = 'none';
+        });
+
+        // ===== CONTROL DE SONIDO AMBIENTE =====
+        const audio = document.getElementById('audio-ambiente');
+        const btnSonido = document.getElementById('btn-sonido');
+        let sonidoActivo = false;
+
+        if (audio && btnSonido) {
+            audio.volume = 0.2;
+            audio.preload = 'auto';
+
+            btnSonido.addEventListener('click', () => {
+                if (sonidoActivo) {
+                    audio.pause();
+                    btnSonido.innerHTML = '<i class="fas fa-volume-up"></i>';
+                } else {
+                    audio.play().catch(e => console.log('Autoplay bloqueado'));
+                    btnSonido.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                }
+                sonidoActivo = !sonidoActivo;
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden && sonidoActivo) {
+                    audio.pause();
+                    sonidoActivo = false;
+                    btnSonido.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }
+            });
+
+            window.addEventListener('beforeunload', () => {
+                if (audio) audio.pause();
+            });
+        }
+
+        // ===== MODALES DE SERVICIOS =====
+        const tarjetas = document.querySelectorAll('.servicio-card');
+        const modalesServicios = {
+            celebraciones: document.getElementById('modal-celebraciones'),
+            aventura: document.getElementById('modal-aventura'),
+            noches: document.getElementById('modal-noches')
+        };
+
+        tarjetas.forEach((tarjeta, index) => {
+            tarjeta.addEventListener('click', () => {
+                let modalId;
+                if (index === 0) modalId = 'celebraciones';
+                else if (index === 1) modalId = 'aventura';
+                else if (index === 2) modalId = 'noches';
+                const modal = modalesServicios[modalId];
+                if (modal) {
+                    modal.style.display = 'flex';
+                    iniciarSlider(modal);
+                }
+            });
+        });
+
+        document.querySelectorAll('.modal-servicio-cerrar').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const modal = btn.closest('.modal-servicio');
+                modal.style.display = 'none';
+            });
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-servicio')) {
+                e.target.style.display = 'none';
+            }
+        });
+
+        // ===== SLIDER =====
+        function iniciarSlider(modal) {
+            const imagenesContainer = modal.querySelector('.slider-imagenes');
+            const imagenes = modal.querySelectorAll('.slider-imagenes img');
+            const prevBtn = modal.querySelector('.slider-prev');
+            const nextBtn = modal.querySelector('.slider-next');
+            const dotsContainer = modal.querySelector('.slider-dots');
+
+            if (!imagenes.length) return;
+
+            let currentIndex = 0;
+            const total = imagenes.length;
+
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < total; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('slider-dot');
+                if (i === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+
+            function updateDots() {
+                const dots = modal.querySelectorAll('.slider-dot');
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === currentIndex);
+                });
+            }
+
+            function goToSlide(index) {
+                currentIndex = (index + total) % total;
+                imagenesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+                updateDots();
+            }
+
+            prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+            nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+            goToSlide(0);
+        }
+
+        // ===== BOTONES DE RESERVA EN MODALES =====
+        document.querySelectorAll('.btn-reservar-modal').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const modalActual = btn.closest('.modal-servicio');
+                if (modalActual) modalActual.style.display = 'none';
+                const modalReserva = document.getElementById('modal-reserva');
+                if (modalReserva) modalReserva.style.display = 'flex';
+            });
+        });
+    </script>
+</body>
+</html>
